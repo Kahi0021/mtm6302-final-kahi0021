@@ -1,0 +1,667 @@
+
+/* ========================================
+   CAFE COLLECTOR - MAIN STYLESHEET
+======================================== */
+
+/* 1. RESET AND GLOBAL STYLES */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cream: #faf7f2;
+  --white: #ffffff;
+  --dark: #302720;
+  --brown: #72513d;
+  --terracotta: #b87555;
+  --light-brown: #e9ded2;
+  --muted: #8b8178;
+  --border: #eee7df;
+  --shadow: 0 8px 30px rgba(48, 39, 32, 0.07);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cream);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1160px, 90%);
+  margin: 0 auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 2. HEADER */
+
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--terracotta);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.main-nav a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brown);
+  transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--terracotta);
+}
+
+/* 3. HERO SECTION */
+
+.hero {
+  padding: 65px 0 75px;
+  background: #f0e8de;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.eyebrow {
+  color: var(--terracotta);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 5vw, 65px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+  max-width: 550px;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: var(--terracotta);
+}
+
+.hero-text > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 440px;
+  margin-bottom: 30px;
+}
+
+.primary-button {
+  display: inline-block;
+  background: var(--dark);
+  color: var(--white);
+  padding: 14px 27px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.primary-button:hover {
+  background: var(--terracotta);
+  transform: translateY(-2px);
+}
+
+.hero-image {
+  height: 390px;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.hero-image img {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 4. SECTION HEADINGS */
+
+.discover-section {
+  padding: 90px 0;
+}
+
+.section-heading {
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.section-heading > p:last-child {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* 5. FILTER PANEL */
+
+.filter-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 25px;
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-group h3,
+.filter-group > label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.drink-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.drink-filters label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 8px 13px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.drink-filters label:hover {
+  border-color: var(--terracotta);
+}
+
+.drink-filters input {
+  accent-color: var(--terracotta);
+}
+
+.filter-group select {
+  min-width: 140px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px;
+  color: var(--dark);
+  font-size: 13px;
+  outline-offset: 3px;
+}
+
+.text-button {
+  background: none;
+  border: none;
+  color: var(--terracotta);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 0;
+}
+
+.text-button:hover {
+  color: var(--dark);
+  text-decoration: underline;
+}
+
+#filter-feedback {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* 6. CAFE GRID AND CARDS */
+
+.cafe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.cafe-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cafe-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 35px rgba(48, 39, 32, 0.12);
+}
+
+.cafe-image {
+  height: 215px;
+  overflow: hidden;
+  background: var(--light-brown);
+}
+
+.cafe-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.cafe-card:hover .cafe-image img {
+  transform: scale(1.04);
+}
+
+.cafe-content {
+  padding: 21px;
+}
+
+.cafe-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.price {
+  background: #f2e9df;
+  color: var(--brown);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.popularity {
+  color: #bd8a48;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.cafe-content h3 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.cafe-content > p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 13px;
+}
+
+.cafe-content .drink-info {
+  color: var(--brown);
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.cafe-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.like-button,
+.save-button {
+  border-radius: 4px;
+  padding: 10px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.like-button {
+  background: var(--white);
+  border: 1px solid var(--border);
+  color: var(--brown);
+}
+
+.like-button:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.save-button {
+  background: var(--dark);
+  border: 1px solid var(--dark);
+  color: var(--white);
+}
+
+.save-button:hover {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+.like-button:focus-visible,
+.save-button:focus-visible,
+.text-button:focus-visible,
+.primary-button:focus-visible,
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
+/* 7. NOTES */
+
+.note-form {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+
+.note-form-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.note-form-inner label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.note-form-inner textarea {
+  width: 100%;
+  min-height: 75px;
+  resize: vertical;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--cream);
+  font-size: 13px;
+  color: var(--dark);
+}
+
+.note-form-inner button {
+  background: var(--brown);
+  color: var(--white);
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.saved-note {
+  background: var(--cream);
+  padding: 12px;
+  border-radius: 4px;
+  color: var(--brown);
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.delete-note-button {
+  background: none;
+  border: none;
+  color: var(--terracotta);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 8. EMPTY STATES */
+
+.empty-state {
+  background: var(--white);
+  border: 1px dashed #d8c9ba;
+  border-radius: 8px;
+  text-align: center;
+  padding: 45px 20px;
+  margin-top: 25px;
+}
+
+.empty-state h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.empty-state button {
+  background: var(--dark);
+  color: var(--white);
+  border: none;
+  border-radius: 4px;
+  padding: 11px 18px;
+  font-size: 12px;
+}
+
+/* 9. SAVED SECTION */
+
+.saved-section {
+  background: #f0e8de;
+  padding: 85px 0;
+}
+
+.saved-section .section-heading {
+  margin-bottom: 35px;
+}
+
+#saved-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--terracotta);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+#clear-saved {
+  margin-top: 25px;
+}
+
+/* 10. FOOTER */
+
+.site-footer {
+  background: var(--dark);
+  color: var(--white);
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.site-footer .logo {
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.site-footer .logo span {
+  color: #d59a79;
+}
+
+.site-footer p {
+  color: #c2b6ac;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+/* 11. RESPONSIVE DESIGN - TABLETS */
+
+@media (max-width: 900px) {
+  .hero-content {
+    gap: 35px;
+  }
+
+  .hero-image {
+    height: 320px;
+  }
+
+  .cafe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-panel {
+    align-items: flex-start;
+  }
+}
+
+/* 12. RESPONSIVE DESIGN - MOBILE */
+
+@media (max-width: 600px) {
+  .container {
+    width: 90%;
+  }
+
+  .header-content {
+    min-height: 68px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .main-nav {
+    gap: 15px;
+  }
+
+  .main-nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 45px 0;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero-image {
+    height: 260px;
+  }
+
+  .discover-section,
+  .saved-section {
+    padding: 60px 0;
+  }
+
+  .section-heading h2 {
+    font-size: 31px;
+  }
+
+  .filter-panel {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .drink-filters {
+    gap: 8px;
+  }
+
+  .filter-group select {
+    width: 100%;
+  }
+
+  .cafe-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cafe-image {
+    height: 230px;
+  }
+
+  .cafe-content {
+    padding: 19px;
+  }
+}
+

@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover independent cafés in Ottawa and collect your favourite coffee spots.">
+  <title>Café Collector | Discover Ottawa Coffee</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-content">
+      <a href="#" class="logo">Café<span>Collector.</span></a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#discover">Discover</a>
+        <a href="#saved">My Collection</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-content">
+
+        <div class="hero-text">
+          <p class="eyebrow">YOUR OTTAWA COFFEE GUIDE</p>
+          <h1>Find your next favourite <span>coffee spot.</span></h1>
+          <p>
+            Discover independent cafés around Ottawa, explore their coffee
+            menus, and save the places you love.
+          </p>
+          <a href="#discover" class="primary-button">Explore cafés</a>
+        </div>
+
+        <div class="hero-image">
+          <img
+            src="assets/images/hero-banner.jpg"
+            alt="Beautiful specialty coffee with latte art"
+          >
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DISCOVER SECTION -->
+    <section class="discover-section" id="discover">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="eyebrow">EXPLORE OTTAWA</p>
+          <h2>Discover cafés</h2>
+          <p>Find a coffee spot that matches your taste.</p>
+        </div>
+
+        <!-- FILTERS -->
+        <section class="filter-panel" aria-label="Café filters">
+
+          <div class="filter-group">
+            <h3>What do you like?</h3>
+
+            <div class="drink-filters">
+              <label><input type="checkbox" class="drink-button" value="latte"> Latte</label>
+              <label><input type="checkbox" class="drink-button" value="cappuccino"> Cappuccino</label>
+              <label><input type="checkbox" class="drink-button" value="macchiato"> Macchiato</label>
+              <label><input type="checkbox" class="drink-button" value="americano"> Americano</label>
+              <label><input type="checkbox" class="drink-button" value="espresso"> Espresso</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="price-filter">Price range</label>
+            <select id="price-filter">
+              <option value="all">All prices</option>
+              <option value="$">$</option>
+              <option value="$$">$$</option>
+              <option value="$$$">$$$</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="popularity-filter">Popularity</label>
+            <select id="popularity-filter">
+              <option value="all">All ratings</option>
+              <option value="5">5</option>
+              <option value="4">4 and above</option>
+              <option value="3">3 and above</option>
+              <option value="2">2 and above</option>
+              <option value="1">1 and above</option>
+            </select>
+          </div>
+
+          <button type="button" id="clear-filters" class="text-button">
+            Clear filters
+          </button>
+
+        </section>
+
+        <p id="filter-feedback" aria-live="polite"></p>
+
+        <!-- CAFÉ CARDS -->
+        <div class="cafe-grid" id="cafe-grid">
+
+          <!-- CAFÉ ONE -->
+          <article class="cafe-card" data-id="cafe-one" data-drinks="latte cappuccino espresso" data-price="$$" data-popularity="5">
+            <div class="cafe-image">
+              <img src="assets/images/cafe-one.jpg" alt="Specialty coffee served in a café">
+            </div>
+            <div class="cafe-content">
+              <div class="cafe-top">
+                <span class="price">$$</span>
+                <span class="popularity">★★★★★</span>
+              </div>
+              <h3>Café One</h3>
+              <p>A welcoming independent coffee spot in Ottawa.</p>
+              <p class="drink-info">Latte · Cappuccino · Espresso</p>
+              <div class="cafe-footer">
+                <button type="button" class="like-button">♡ Like</button>
+                <button type="button" class="save-button">Save café</button>
+              </div>
+              <div class="note-form hidden">
+                <form class="note-form-inner">
+                  <label for="note-cafe-one">Your note</label>
+                  <textarea id="note-cafe-one" placeholder="Write a note about this café..."></textarea>
+                  <button type="submit">Save note</button>
+                </form>
+                <p class="saved-note hidden"></p>
+                <button type="button" class="delete-note-button hidden">Delete note</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAFÉ TWO -->
+          <article class="cafe-card" data-id="cafe-two" data-drinks="latte americano" data-price="$" data-popularity="4">
+            <div class="cafe-image">
+              <img src="assets/images/cafe-two.jpg" alt="Cozy coffee shop interior">
+            </div>
+            <div class="cafe-content">
+              <div class="cafe-top"><span class="price">$</span><span class="popularity">★★★★☆</span></div>
+              <h3>Café Two</h3>
+              <p>A relaxed place to enjoy your daily coffee.</p>
+              <p class="drink-info">Latte · Americano</p>
+              <div class="cafe-footer">
+                <button type="button" class="like-button">♡ Like</button>
+                <button type="button" class="save-button">Save café</button>
+              </div>
+              <div class="note-form hidden">
+                <form class="note-form-inner">
+                  <label for="note-cafe-two">Your note</label>
+                  <textarea id="note-cafe-two" placeholder="Write a note about this café..."></textarea>
+                  <button type="submit">Save note</button>
+                </form>
+                <p class="saved-note hidden"></p>
+                <button type="button" class="delete-note-button hidden">Delete note</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAFÉ THREE -->
+          <article class="cafe-card" data-id="cafe-three" data-drinks="cappuccino macchiato" data-price="$$$" data-popularity="5">
+            <div class="cafe-image">
+              <img src="assets/images/cafe-three.jpg" alt="Cappuccino coffee on a wooden table">
+            </div>
+            <div class="cafe-content">
+              <div class="cafe-top"><span class="price">$$$</span><span class="popularity">★★★★★</span></div>
+              <h3>Café Three</h3>
+              <p>A charming café with a specialty coffee selection.</p>
+              <p class="drink-info">Cappuccino · Macchiato</p>
+              <div class="cafe-footer">
+                <button type="button" class="like-button">♡ Like</button>
+                <button type="button" class="save-button">Save café</button>
+              </div>
+              <div class="note-form hidden">
+                <form class="note-form-inner">
+                  <label for="note-cafe-three">Your note</label>
+                  <textarea id="note-cafe-three" placeholder="Write a note about this café..."></textarea>
+                  <button type="submit">Save note</button>
+                </form>
+                <p class="saved-note hidden"></p>
+                <button type="button" class="delete-note-button hidden">Delete note</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAFÉ FOUR -->
+          <article class="cafe-card" data-id="cafe-four" data-drinks="espresso americano" data-price="$$" data-popularity="3">
+            <div class="cafe-image">
+              <img src="assets/images/cafe-four.jpg" alt="Espresso coffee in a minimalist café">
+            </div>
+            <div class="cafe-content">
+              <div class="cafe-top"><span class="price">$$</span><span class="popularity">★★★☆☆</span></div>
+              <h3>Café Four</h3>
+              <p>A simple and stylish spot for coffee lovers.</p>
+              <p class="drink-info">Espresso · Americano</p>
+              <div class="cafe-footer">
+                <button type="button" class="like-button">♡ Like</button>
+                <button type="button" class="save-button">Save café</button>
+              </div>
+              <div class="note-form hidden">
+                <form class="note-form-inner">
+                  <label for="note-cafe-four">Your note</label>
+                  <textarea id="note-cafe-four" placeholder="Write a note about this café..."></textarea>
+                  <button type="submit">Save note</button>
+                </form>
+                <p class="saved-note hidden"></p>
+                <button type="button" class="delete-note-button hidden">Delete note</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAFÉ FIVE -->
+          <article class="cafe-card" data-id="cafe-five" data-drinks="latte macchiato" data-price="$" data-popularity="4">
+            <div class="cafe-image">
+              <img src="assets/images/cafe-five.jpg" alt="Flat white coffee with latte art">
+            </div>
+            <div class="cafe-content">
+              <div class="cafe-top"><span class="price">$</span><span class="popularity">★★★★☆</span></div>
+              <h3>Café Five</h3>
+              <p>A warm neighbourhood café for a coffee break.</p>
+              <p class="drink-info">Latte · Macchiato</p>
+              <div class="cafe-footer">
+                <button type="button" class="like-button">♡ Like</button>
+                <button type="button" class="save-button">Save café</button>
+              </div>
+              <div class="note-form hidden">
+                <form class="note-form-inner">
+                  <label for="note-cafe-five">Your note</label>
+                  <textarea id="note-cafe-five" placeholder="Write a note about this café..."></textarea>
+                  <button type="submit">Save note</button>
+                </form>
+                <p class="saved-note hidden"></p>
+                <button type="button" class="delete-note-button hidden">Delete note</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAFÉ SIX -->
+          <article class="cafe-card" data-id="cafe-six" data-drinks="cappuccino espresso" data-price="$$" data-popularity="5">
+            <div class="cafe-image">
+              <img src="assets/images/cafe-six.jpg" alt="Coffee and croissant on a café table">
+            </div>
+            <div class="cafe-content">
+              <div class="cafe-top"><span class="price">$$</span><span class="popularity">★★★★★</span></div>
+              <h3>Café Six</h3>
+              <p>A lovely stop for coffee and a little treat.</p>
+              <p class="drink-info">Cappuccino · Espresso</p>
+              <div class="cafe-footer">
+                <button type="button" class="like-button">♡ Like</button>
+                <button type="button" class="save-button">Save café</button>
+              </div>
+              <div class="note-form hidden">
+                <form class="note-form-inner">
+                  <label for="note-cafe-six">Your note</label>
+                  <textarea id="note-cafe-six" placeholder="Write a note about this café..."></textarea>
+                  <button type="submit">Save note</button>
+                </form>
+                <p class="saved-note hidden"></p>
+                <button type="button" class="delete-note-button hidden">Delete note</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAFÉ SEVEN -->
+          <article class="cafe-card" data-id="cafe-seven" data-drinks="americano latte" data-price="$$$" data-popularity="4">
+            <div class="cafe-image">
+              <img src="assets/images/cafe-seven.jpg" alt="Specialty coffee bar">
+            </div>
+            <div class="cafe-content">
+              <div class="cafe-top"><span class="price">$$$</span><span class="popularity">★★★★☆</span></div>
+              <h3>Café Seven</h3>
+              <p>A modern coffee bar with a relaxed atmosphere.</p>
+              <p class="drink-info">Americano · Latte</p>
+              <div class="cafe-footer">
+                <button type="button" class="like-button">♡ Like</button>
+                <button type="button" class="save-button">Save café</button>
+              </div>
+              <div class="note-form hidden">
+                <form class="note-form-inner">
+                  <label for="note-cafe-seven">Your note</label>
+                  <textarea id="note-cafe-seven" placeholder="Write a note about this café..."></textarea>
+                  <button type="submit">Save note</button>
+                </form>
+                <p class="saved-note hidden"></p>
+                <button type="button" class="delete-note-button hidden">Delete note</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAFÉ EIGHT -->
+          <article class="cafe-card" data-id="cafe-eight" data-drinks="macchiato espresso" data-price="$" data-popularity="3">
+            <div class="cafe-image">
+              <img src="assets/images/cafe-eight.jpg" alt="Iced coffee in a glass">
+            </div>
+            <div class="cafe-content">
+              <div class="cafe-top"><span class="price">$</span><span class="popularity">★★★☆☆</span></div>
+              <h3>Café Eight</h3>
+              <p>A casual coffee stop for your afternoon break.</p>
+              <p class="drink-info">Macchiato · Espresso</p>
+              <div class="cafe-footer">
+                <button type="button" class="like-button">♡ Like</button>
+                <button type="button" class="save-button">Save café</button>
+              </div>
+              <div class="note-form hidden">
+                <form class="note-form-inner">
+                  <label for="note-cafe-eight">Your note</label>
+                  <textarea id="note-cafe-eight" placeholder="Write a note about this café..."></textarea>
+                  <button type="submit">Save note</button>
+                </form>
+                <p class="saved-note hidden"></p>
+                <button type="button" class="delete-note-button hidden">Delete note</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAFÉ NINE -->
+          <article class="cafe-card" data-id="cafe-nine" data-drinks="latte cappuccino" data-price="$$" data-popularity="4">
+            <div class="cafe-image">
+              <img src="assets/images/cafe-nine.jpg" alt="Coffee cup on a marble table">
+            </div>
+            <div class="cafe-content">
+              <div class="cafe-top"><span class="price">$$</span><span class="popularity">★★★★☆</span></div>
+              <h3>Café Nine</h3>
+              <p>A comfortable café for slow mornings.</p>
+              <p class="drink-info">Latte · Cappuccino</p>
+              <div class="cafe-footer">
+                <button type="button" class="like-button">♡ Like</button>
+                <button type="button" class="save-button">Save café</button>
+              </div>
+              <div class="note-form hidden">
+                <form class="note-form-inner">
+                  <label for="note-cafe-nine">Your note</label>
+                  <textarea id="note-cafe-nine" placeholder="Write a note about this café..."></textarea>
+                  <button type="submit">Save note</button>
+                </form>
+                <p class="saved-note hidden"></p>
+                <button type="button" class="delete-note-button hidden">Delete note</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAFÉ TEN -->
+          <article class="cafe-card" data-id="cafe-ten" data-drinks="americano espresso" data-price="$$$" data-popularity="5">
+            <div class="cafe-image">
+              <img src="assets/images/cafe-ten.jpg" alt="Warm and cozy independent café">
+            </div>
+            <div class="cafe-content">
+              <div class="cafe-top"><span class="price">$$$</span><span class="popularity">★★★★★</span></div>
+              <h3>Café Ten</h3>
+              <p>A cozy destination for quality coffee.</p>
+              <p class="drink-info">Americano · Espresso</p>
+              <div class="cafe-footer">
+                <button type="button" class="like-button">♡ Like</button>
+                <button type="button" class="save-button">Save café</button>
+              </div>
+              <div class="note-form hidden">
+                <form class="note-form-inner">
+                  <label for="note-cafe-ten">Your note</label>
+                  <textarea id="note-cafe-ten" placeholder="Write a note about this café..."></textarea>
+                  <button type="submit">Save note</button>
+                </form>
+                <p class="saved-note hidden"></p>
+                <button type="button" class="delete-note-button hidden">Delete note</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAFÉ ELEVEN -->
+          <article class="cafe-card" data-id="cafe-eleven" data-drinks="cappuccino macchiato latte" data-price="$" data-popularity="4">
+            <div class="cafe-image">
+              <img src="assets/images/cafe-eleven.jpg" alt="Barista preparing coffee">
+            </div>
+            <div class="cafe-content">
+              <div class="cafe-top"><span class="price">$</span><span class="popularity">★★★★☆</span></div>
+              <h3>Café Eleven</h3>
+              <p>A friendly independent spot for coffee lovers.</p>
+              <p class="drink-info">Cappuccino · Macchiato · Latte</p>
+              <div class="cafe-footer">
+                <button type="button" class="like-button">♡ Like</button>
+                <button type="button" class="save-button">Save café</button>
+              </div>
+              <div class="note-form hidden">
+                <form class="note-form-inner">
+                  <label for="note-cafe-eleven">Your note</label>
+                  <textarea id="note-cafe-eleven" placeholder="Write a note about this café..."></textarea>
+                  <button type="submit">Save note</button>
+                </form>
+                <p class="saved-note hidden"></p>
+                <button type="button" class="delete-note-button hidden">Delete note</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- EMPTY FILTER RESULTS -->
+        <div id="empty-results" class="empty-state hidden">
+          <h3>No cafés found</h3>
+          <p>Try changing your filters to discover more cafés.</p>
+          <button type="button" id="empty-clear-filters">Clear filters</button>
+        </div>
+
+        <button type="button" id="reset-filters" class="text-button">
+          Reset all filters
+        </button>
+
+      </div>
+    </section>
+
+    <!-- SAVED CAFÉS -->
+    <section class="saved-section" id="saved">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+          <h2>My saved cafés <span id="saved-count">0</span></h2>
+          <p>Keep all your favourite Ottawa coffee spots in one place.</p>
+        </div>
+
+        <div id="saved-grid" class="cafe-grid"></div>
+
+        <div id="empty-saved-message" class="empty-state">
+          <h3>Your collection is waiting</h3>
+          <p>Save a café to see it appear here.</p>
+        </div>
+
+        <button type="button" id="clear-saved" class="text-button">
+          Clear saved cafés
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <a href="#" class="logo">Café<span>Collector.</span></a>
+      <p>Discover. Sip. Collect.</p>
+      <p>&copy; 2026 Café Collector. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- MILESTONE 3: JavaScript pseudocode -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>
