@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,6 +23,9 @@
   </header>
 
   <main>
+
+    <!-- STATUS MESSAGES (note saved, data reset, etc.) -->
+    <p id="status-message" role="status" aria-live="polite"></p>
 
     <!-- HERO SECTION -->
     <section class="hero">
@@ -97,7 +99,7 @@
           </div>
 
           <button type="button" id="clear-filters" class="text-button">
-            Clear filters
+            Clear drink filters
           </button>
 
         </section>
@@ -115,23 +117,27 @@
             <div class="cafe-content">
               <div class="cafe-top">
                 <span class="price">$$</span>
-                <span class="popularity">★★★★★</span>
+                <span class="popularity" role="img" aria-label="Popularity: 5 out of 5">★★★★★</span>
               </div>
               <h3>Café One</h3>
-              <p>A welcoming independent coffee spot in Ottawa.</p>
+              <p class="cafe-description">A welcoming independent coffee spot in Ottawa.</p>
               <p class="drink-info">Latte · Cappuccino · Espresso</p>
               <div class="cafe-footer">
                 <button type="button" class="like-button">♡ Like</button>
                 <button type="button" class="save-button">Save café</button>
+                <button type="button" class="note-toggle-button">Add note</button>
               </div>
-              <div class="note-form hidden">
-                <form class="note-form-inner">
-                  <label for="note-cafe-one">Your note</label>
-                  <textarea id="note-cafe-one" placeholder="Write a note about this café..."></textarea>
-                  <button type="submit">Save note</button>
-                </form>
-                <p class="saved-note hidden"></p>
-                <button type="button" class="delete-note-button hidden">Delete note</button>
+
+              <form class="note-form note-form-inner hidden">
+                <label for="note-cafe-one">Your note</label>
+                <textarea id="note-cafe-one" placeholder="Write a note about this café..."></textarea>
+                <p class="note-feedback" aria-live="polite"></p>
+                <button type="submit">Save note</button>
+              </form>
+
+              <div class="saved-note hidden">
+                <p class="note-text"></p>
+                <button type="button" class="delete-note-button">Delete note</button>
               </div>
             </div>
           </article>
@@ -142,22 +148,29 @@
               <img src="assets/images/cafe-two.jpg" alt="Cozy coffee shop interior">
             </div>
             <div class="cafe-content">
-              <div class="cafe-top"><span class="price">$</span><span class="popularity">★★★★☆</span></div>
+              <div class="cafe-top">
+                <span class="price">$</span>
+                <span class="popularity" role="img" aria-label="Popularity: 4 out of 5">★★★★☆</span>
+              </div>
               <h3>Café Two</h3>
-              <p>A relaxed place to enjoy your daily coffee.</p>
+              <p class="cafe-description">A relaxed place to enjoy your daily coffee.</p>
               <p class="drink-info">Latte · Americano</p>
               <div class="cafe-footer">
                 <button type="button" class="like-button">♡ Like</button>
                 <button type="button" class="save-button">Save café</button>
+                <button type="button" class="note-toggle-button">Add note</button>
               </div>
-              <div class="note-form hidden">
-                <form class="note-form-inner">
-                  <label for="note-cafe-two">Your note</label>
-                  <textarea id="note-cafe-two" placeholder="Write a note about this café..."></textarea>
-                  <button type="submit">Save note</button>
-                </form>
-                <p class="saved-note hidden"></p>
-                <button type="button" class="delete-note-button hidden">Delete note</button>
+
+              <form class="note-form note-form-inner hidden">
+                <label for="note-cafe-two">Your note</label>
+                <textarea id="note-cafe-two" placeholder="Write a note about this café..."></textarea>
+                <p class="note-feedback" aria-live="polite"></p>
+                <button type="submit">Save note</button>
+              </form>
+
+              <div class="saved-note hidden">
+                <p class="note-text"></p>
+                <button type="button" class="delete-note-button">Delete note</button>
               </div>
             </div>
           </article>
@@ -168,22 +181,29 @@
               <img src="assets/images/cafe-three.jpg" alt="Cappuccino coffee on a wooden table">
             </div>
             <div class="cafe-content">
-              <div class="cafe-top"><span class="price">$$$</span><span class="popularity">★★★★★</span></div>
+              <div class="cafe-top">
+                <span class="price">$$$</span>
+                <span class="popularity" role="img" aria-label="Popularity: 5 out of 5">★★★★★</span>
+              </div>
               <h3>Café Three</h3>
-              <p>A charming café with a specialty coffee selection.</p>
+              <p class="cafe-description">A charming café with a specialty coffee selection.</p>
               <p class="drink-info">Cappuccino · Macchiato</p>
               <div class="cafe-footer">
                 <button type="button" class="like-button">♡ Like</button>
                 <button type="button" class="save-button">Save café</button>
+                <button type="button" class="note-toggle-button">Add note</button>
               </div>
-              <div class="note-form hidden">
-                <form class="note-form-inner">
-                  <label for="note-cafe-three">Your note</label>
-                  <textarea id="note-cafe-three" placeholder="Write a note about this café..."></textarea>
-                  <button type="submit">Save note</button>
-                </form>
-                <p class="saved-note hidden"></p>
-                <button type="button" class="delete-note-button hidden">Delete note</button>
+
+              <form class="note-form note-form-inner hidden">
+                <label for="note-cafe-three">Your note</label>
+                <textarea id="note-cafe-three" placeholder="Write a note about this café..."></textarea>
+                <p class="note-feedback" aria-live="polite"></p>
+                <button type="submit">Save note</button>
+              </form>
+
+              <div class="saved-note hidden">
+                <p class="note-text"></p>
+                <button type="button" class="delete-note-button">Delete note</button>
               </div>
             </div>
           </article>
@@ -194,22 +214,29 @@
               <img src="assets/images/cafe-four.jpg" alt="Espresso coffee in a minimalist café">
             </div>
             <div class="cafe-content">
-              <div class="cafe-top"><span class="price">$$</span><span class="popularity">★★★☆☆</span></div>
+              <div class="cafe-top">
+                <span class="price">$$</span>
+                <span class="popularity" role="img" aria-label="Popularity: 3 out of 5">★★★☆☆</span>
+              </div>
               <h3>Café Four</h3>
-              <p>A simple and stylish spot for coffee lovers.</p>
+              <p class="cafe-description">A simple and stylish spot for coffee lovers.</p>
               <p class="drink-info">Espresso · Americano</p>
               <div class="cafe-footer">
                 <button type="button" class="like-button">♡ Like</button>
                 <button type="button" class="save-button">Save café</button>
+                <button type="button" class="note-toggle-button">Add note</button>
               </div>
-              <div class="note-form hidden">
-                <form class="note-form-inner">
-                  <label for="note-cafe-four">Your note</label>
-                  <textarea id="note-cafe-four" placeholder="Write a note about this café..."></textarea>
-                  <button type="submit">Save note</button>
-                </form>
-                <p class="saved-note hidden"></p>
-                <button type="button" class="delete-note-button hidden">Delete note</button>
+
+              <form class="note-form note-form-inner hidden">
+                <label for="note-cafe-four">Your note</label>
+                <textarea id="note-cafe-four" placeholder="Write a note about this café..."></textarea>
+                <p class="note-feedback" aria-live="polite"></p>
+                <button type="submit">Save note</button>
+              </form>
+
+              <div class="saved-note hidden">
+                <p class="note-text"></p>
+                <button type="button" class="delete-note-button">Delete note</button>
               </div>
             </div>
           </article>
@@ -220,22 +247,29 @@
               <img src="assets/images/cafe-five.jpg" alt="Flat white coffee with latte art">
             </div>
             <div class="cafe-content">
-              <div class="cafe-top"><span class="price">$</span><span class="popularity">★★★★☆</span></div>
+              <div class="cafe-top">
+                <span class="price">$</span>
+                <span class="popularity" role="img" aria-label="Popularity: 4 out of 5">★★★★☆</span>
+              </div>
               <h3>Café Five</h3>
-              <p>A warm neighbourhood café for a coffee break.</p>
+              <p class="cafe-description">A warm neighbourhood café for a coffee break.</p>
               <p class="drink-info">Latte · Macchiato</p>
               <div class="cafe-footer">
                 <button type="button" class="like-button">♡ Like</button>
                 <button type="button" class="save-button">Save café</button>
+                <button type="button" class="note-toggle-button">Add note</button>
               </div>
-              <div class="note-form hidden">
-                <form class="note-form-inner">
-                  <label for="note-cafe-five">Your note</label>
-                  <textarea id="note-cafe-five" placeholder="Write a note about this café..."></textarea>
-                  <button type="submit">Save note</button>
-                </form>
-                <p class="saved-note hidden"></p>
-                <button type="button" class="delete-note-button hidden">Delete note</button>
+
+              <form class="note-form note-form-inner hidden">
+                <label for="note-cafe-five">Your note</label>
+                <textarea id="note-cafe-five" placeholder="Write a note about this café..."></textarea>
+                <p class="note-feedback" aria-live="polite"></p>
+                <button type="submit">Save note</button>
+              </form>
+
+              <div class="saved-note hidden">
+                <p class="note-text"></p>
+                <button type="button" class="delete-note-button">Delete note</button>
               </div>
             </div>
           </article>
@@ -246,22 +280,29 @@
               <img src="assets/images/cafe-six.jpg" alt="Coffee and croissant on a café table">
             </div>
             <div class="cafe-content">
-              <div class="cafe-top"><span class="price">$$</span><span class="popularity">★★★★★</span></div>
+              <div class="cafe-top">
+                <span class="price">$$</span>
+                <span class="popularity" role="img" aria-label="Popularity: 5 out of 5">★★★★★</span>
+              </div>
               <h3>Café Six</h3>
-              <p>A lovely stop for coffee and a little treat.</p>
+              <p class="cafe-description">A lovely stop for coffee and a little treat.</p>
               <p class="drink-info">Cappuccino · Espresso</p>
               <div class="cafe-footer">
                 <button type="button" class="like-button">♡ Like</button>
                 <button type="button" class="save-button">Save café</button>
+                <button type="button" class="note-toggle-button">Add note</button>
               </div>
-              <div class="note-form hidden">
-                <form class="note-form-inner">
-                  <label for="note-cafe-six">Your note</label>
-                  <textarea id="note-cafe-six" placeholder="Write a note about this café..."></textarea>
-                  <button type="submit">Save note</button>
-                </form>
-                <p class="saved-note hidden"></p>
-                <button type="button" class="delete-note-button hidden">Delete note</button>
+
+              <form class="note-form note-form-inner hidden">
+                <label for="note-cafe-six">Your note</label>
+                <textarea id="note-cafe-six" placeholder="Write a note about this café..."></textarea>
+                <p class="note-feedback" aria-live="polite"></p>
+                <button type="submit">Save note</button>
+              </form>
+
+              <div class="saved-note hidden">
+                <p class="note-text"></p>
+                <button type="button" class="delete-note-button">Delete note</button>
               </div>
             </div>
           </article>
@@ -272,22 +313,29 @@
               <img src="assets/images/cafe-seven.jpg" alt="Specialty coffee bar">
             </div>
             <div class="cafe-content">
-              <div class="cafe-top"><span class="price">$$$</span><span class="popularity">★★★★☆</span></div>
+              <div class="cafe-top">
+                <span class="price">$$$</span>
+                <span class="popularity" role="img" aria-label="Popularity: 4 out of 5">★★★★☆</span>
+              </div>
               <h3>Café Seven</h3>
-              <p>A modern coffee bar with a relaxed atmosphere.</p>
+              <p class="cafe-description">A modern coffee bar with a relaxed atmosphere.</p>
               <p class="drink-info">Americano · Latte</p>
               <div class="cafe-footer">
                 <button type="button" class="like-button">♡ Like</button>
                 <button type="button" class="save-button">Save café</button>
+                <button type="button" class="note-toggle-button">Add note</button>
               </div>
-              <div class="note-form hidden">
-                <form class="note-form-inner">
-                  <label for="note-cafe-seven">Your note</label>
-                  <textarea id="note-cafe-seven" placeholder="Write a note about this café..."></textarea>
-                  <button type="submit">Save note</button>
-                </form>
-                <p class="saved-note hidden"></p>
-                <button type="button" class="delete-note-button hidden">Delete note</button>
+
+              <form class="note-form note-form-inner hidden">
+                <label for="note-cafe-seven">Your note</label>
+                <textarea id="note-cafe-seven" placeholder="Write a note about this café..."></textarea>
+                <p class="note-feedback" aria-live="polite"></p>
+                <button type="submit">Save note</button>
+              </form>
+
+              <div class="saved-note hidden">
+                <p class="note-text"></p>
+                <button type="button" class="delete-note-button">Delete note</button>
               </div>
             </div>
           </article>
@@ -298,22 +346,29 @@
               <img src="assets/images/cafe-eight.jpg" alt="Iced coffee in a glass">
             </div>
             <div class="cafe-content">
-              <div class="cafe-top"><span class="price">$</span><span class="popularity">★★★☆☆</span></div>
+              <div class="cafe-top">
+                <span class="price">$</span>
+                <span class="popularity" role="img" aria-label="Popularity: 3 out of 5">★★★☆☆</span>
+              </div>
               <h3>Café Eight</h3>
-              <p>A casual coffee stop for your afternoon break.</p>
+              <p class="cafe-description">A casual coffee stop for your afternoon break.</p>
               <p class="drink-info">Macchiato · Espresso</p>
               <div class="cafe-footer">
                 <button type="button" class="like-button">♡ Like</button>
                 <button type="button" class="save-button">Save café</button>
+                <button type="button" class="note-toggle-button">Add note</button>
               </div>
-              <div class="note-form hidden">
-                <form class="note-form-inner">
-                  <label for="note-cafe-eight">Your note</label>
-                  <textarea id="note-cafe-eight" placeholder="Write a note about this café..."></textarea>
-                  <button type="submit">Save note</button>
-                </form>
-                <p class="saved-note hidden"></p>
-                <button type="button" class="delete-note-button hidden">Delete note</button>
+
+              <form class="note-form note-form-inner hidden">
+                <label for="note-cafe-eight">Your note</label>
+                <textarea id="note-cafe-eight" placeholder="Write a note about this café..."></textarea>
+                <p class="note-feedback" aria-live="polite"></p>
+                <button type="submit">Save note</button>
+              </form>
+
+              <div class="saved-note hidden">
+                <p class="note-text"></p>
+                <button type="button" class="delete-note-button">Delete note</button>
               </div>
             </div>
           </article>
@@ -324,22 +379,29 @@
               <img src="assets/images/cafe-nine.jpg" alt="Coffee cup on a marble table">
             </div>
             <div class="cafe-content">
-              <div class="cafe-top"><span class="price">$$</span><span class="popularity">★★★★☆</span></div>
+              <div class="cafe-top">
+                <span class="price">$$</span>
+                <span class="popularity" role="img" aria-label="Popularity: 4 out of 5">★★★★☆</span>
+              </div>
               <h3>Café Nine</h3>
-              <p>A comfortable café for slow mornings.</p>
+              <p class="cafe-description">A comfortable café for slow mornings.</p>
               <p class="drink-info">Latte · Cappuccino</p>
               <div class="cafe-footer">
                 <button type="button" class="like-button">♡ Like</button>
                 <button type="button" class="save-button">Save café</button>
+                <button type="button" class="note-toggle-button">Add note</button>
               </div>
-              <div class="note-form hidden">
-                <form class="note-form-inner">
-                  <label for="note-cafe-nine">Your note</label>
-                  <textarea id="note-cafe-nine" placeholder="Write a note about this café..."></textarea>
-                  <button type="submit">Save note</button>
-                </form>
-                <p class="saved-note hidden"></p>
-                <button type="button" class="delete-note-button hidden">Delete note</button>
+
+              <form class="note-form note-form-inner hidden">
+                <label for="note-cafe-nine">Your note</label>
+                <textarea id="note-cafe-nine" placeholder="Write a note about this café..."></textarea>
+                <p class="note-feedback" aria-live="polite"></p>
+                <button type="submit">Save note</button>
+              </form>
+
+              <div class="saved-note hidden">
+                <p class="note-text"></p>
+                <button type="button" class="delete-note-button">Delete note</button>
               </div>
             </div>
           </article>
@@ -350,22 +412,29 @@
               <img src="assets/images/cafe-ten.jpg" alt="Warm and cozy independent café">
             </div>
             <div class="cafe-content">
-              <div class="cafe-top"><span class="price">$$$</span><span class="popularity">★★★★★</span></div>
+              <div class="cafe-top">
+                <span class="price">$$$</span>
+                <span class="popularity" role="img" aria-label="Popularity: 5 out of 5">★★★★★</span>
+              </div>
               <h3>Café Ten</h3>
-              <p>A cozy destination for quality coffee.</p>
+              <p class="cafe-description">A cozy destination for quality coffee.</p>
               <p class="drink-info">Americano · Espresso</p>
               <div class="cafe-footer">
                 <button type="button" class="like-button">♡ Like</button>
                 <button type="button" class="save-button">Save café</button>
+                <button type="button" class="note-toggle-button">Add note</button>
               </div>
-              <div class="note-form hidden">
-                <form class="note-form-inner">
-                  <label for="note-cafe-ten">Your note</label>
-                  <textarea id="note-cafe-ten" placeholder="Write a note about this café..."></textarea>
-                  <button type="submit">Save note</button>
-                </form>
-                <p class="saved-note hidden"></p>
-                <button type="button" class="delete-note-button hidden">Delete note</button>
+
+              <form class="note-form note-form-inner hidden">
+                <label for="note-cafe-ten">Your note</label>
+                <textarea id="note-cafe-ten" placeholder="Write a note about this café..."></textarea>
+                <p class="note-feedback" aria-live="polite"></p>
+                <button type="submit">Save note</button>
+              </form>
+
+              <div class="saved-note hidden">
+                <p class="note-text"></p>
+                <button type="button" class="delete-note-button">Delete note</button>
               </div>
             </div>
           </article>
@@ -376,22 +445,29 @@
               <img src="assets/images/cafe-eleven.jpg" alt="Barista preparing coffee">
             </div>
             <div class="cafe-content">
-              <div class="cafe-top"><span class="price">$</span><span class="popularity">★★★★☆</span></div>
+              <div class="cafe-top">
+                <span class="price">$</span>
+                <span class="popularity" role="img" aria-label="Popularity: 4 out of 5">★★★★☆</span>
+              </div>
               <h3>Café Eleven</h3>
-              <p>A friendly independent spot for coffee lovers.</p>
+              <p class="cafe-description">A friendly independent spot for coffee lovers.</p>
               <p class="drink-info">Cappuccino · Macchiato · Latte</p>
               <div class="cafe-footer">
                 <button type="button" class="like-button">♡ Like</button>
                 <button type="button" class="save-button">Save café</button>
+                <button type="button" class="note-toggle-button">Add note</button>
               </div>
-              <div class="note-form hidden">
-                <form class="note-form-inner">
-                  <label for="note-cafe-eleven">Your note</label>
-                  <textarea id="note-cafe-eleven" placeholder="Write a note about this café..."></textarea>
-                  <button type="submit">Save note</button>
-                </form>
-                <p class="saved-note hidden"></p>
-                <button type="button" class="delete-note-button hidden">Delete note</button>
+
+              <form class="note-form note-form-inner hidden">
+                <label for="note-cafe-eleven">Your note</label>
+                <textarea id="note-cafe-eleven" placeholder="Write a note about this café..."></textarea>
+                <p class="note-feedback" aria-live="polite"></p>
+                <button type="submit">Save note</button>
+              </form>
+
+              <div class="saved-note hidden">
+                <p class="note-text"></p>
+                <button type="button" class="delete-note-button">Delete note</button>
               </div>
             </div>
           </article>
@@ -418,19 +494,24 @@
 
         <div class="section-heading">
           <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
-          <h2>My saved cafés <span id="saved-count">0</span></h2>
+          <h2>My saved cafés</h2>
+          <p id="saved-count" aria-live="polite">0 saved cafés</p>
           <p>Keep all your favourite Ottawa coffee spots in one place.</p>
         </div>
 
         <div id="saved-grid" class="cafe-grid"></div>
 
-        <div id="empty-saved-message" class="empty-state">
+        <div id="empty-saved" class="empty-state">
           <h3>Your collection is waiting</h3>
           <p>Save a café to see it appear here.</p>
         </div>
 
         <button type="button" id="clear-saved" class="text-button">
           Clear saved cafés
+        </button>
+
+        <button type="button" id="reset-all-data" class="text-button">
+          Reset all data
         </button>
 
       </div>
@@ -447,8 +528,8 @@
     </div>
   </footer>
 
-  <!-- MILESTONE 3: JavaScript pseudocode -->
-  <script src="js/script.js"></script>
+  <!-- JavaScript -->
+  <script src="js/script.js" defer></script>
 
 </body>
 </html>

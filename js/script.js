@@ -1,470 +1,662 @@
-
 /*
-========================================
-CAFE COLLECTOR
-JavaScript Development Plan
-Milestone 3 - Pseudocode
-========================================
-
-Project:
-A website that helps users discover independent
-cafes in Ottawa and save their favourite places.
-
-JavaScript functionality is planned below.
-The interactions are not implemented yet.
+  CAFE COLLECTOR
+  Final Project JavaScript
+  Follows the Milestone 3 JavaScript Development Plan
 */
-
 
 // ========================================
 // 1. APPLICATION DATA AND VARIABLES
 // ========================================
 
-// Create an array of cafe objects.
-// Each cafe object will contain:
-// - A unique ID
-// - Cafe name
-// - Description
-// - Available drinks
-// - Price category
-// - Popularity value
-// - Saved status
-// - Like status
-// - Personal note
+const STORAGE_KEYS = {
+  saved: "cafeCollectorSaved",
+  notes: "cafeCollectorNotes"
+};
 
-// Create an array to store all cafe information.
+const MAX_NOTE_LENGTH = 200;
 
-// Create an array to store the IDs of saved cafes.
+// Array of cafe objects (filled from the cafe cards at startup).
+// Each object holds: id, name, description, drinks, price,
+// popularity, saved status, like status and personal note.
+let cafes = [];
 
-// Create an object to store personal notes for each cafe.
+// Saved cafe IDs and personal notes are kept in Local Storage.
+let savedCafes = [];
+let cafeNotes = {};
 
-// Create an array to store the currently selected drink filters.
-
-// Create variables to store the selected price and popularity filters.
-
-// Use Local Storage to preserve saved cafes and notes
-// when the user refreshes or closes the browser.
-
+// Current filter selections.
+let selectedDrinks = [];
+let selectedPrice = "all";
+let selectedPopularity = "all";
 
 // ========================================
 // 2. SELECTING DOM ELEMENTS
 // ========================================
 
-// Select all cafe cards from the page.
+const cafeGrid = document.querySelector("#cafe-grid");
+const savedGrid = document.querySelector("#saved-grid");
 
-// Select all drink filter checkboxes.
+const cafeCards = document.querySelectorAll("#cafe-grid .cafe-card");
 
-// Select the price filter dropdown.
+const drinkCheckboxes = document.querySelectorAll(".drink-button");
+const priceFilter = document.querySelector("#price-filter");
+const popularityFilter = document.querySelector("#popularity-filter");
 
-// Select the popularity filter dropdown.
+const clearFiltersButton = document.querySelector("#clear-filters");
+const resetFiltersButton = document.querySelector("#reset-filters");
+const emptyClearFiltersButton = document.querySelector("#empty-clear-filters");
 
-// Select the buttons used to clear and reset filters.
+const clearSavedButton = document.querySelector("#clear-saved");
+const resetAllDataButton = document.querySelector("#reset-all-data");
 
-// Select the saved cafes section and saved cafes grid.
-
-// Select the saved cafes counter.
-
-// Select the Clear Saved button.
-
-// Select all Like buttons.
-
-// Select all Save buttons.
-
-// Select all note forms and text areas.
-
-// Select the empty results message.
-
-// Select the empty saved collection message.
-
-// Select the filter feedback message.
-
+const savedCount = document.querySelector("#saved-count");
+const emptySavedMessage = document.querySelector("#empty-saved");
+const emptyResultsMessage = document.querySelector("#empty-results");
+const filterFeedback = document.querySelector("#filter-feedback");
 
 // ========================================
-// 3. APPLICATION STARTUP
+// 3. BUILD THE CAFE OBJECTS
 // ========================================
 
-// When the page loads:
+function buildCafeObjects() {
+  cafes = Array.from(cafeCards).map(card => {
+    const heading = card.querySelector("h2, h3");
+    const description = card.querySelector(".cafe-description, p");
 
-// 1. Check Local Storage for previously saved cafes.
+    return {
+      id: card.dataset.id,
+      name: heading ? heading.textContent.trim() : card.dataset.id,
+      description: description ? description.textContent.trim() : "",
+      drinks: card.dataset.drinks ? card.dataset.drinks.split(" ") : [],
+      price: card.dataset.price,
+      popularity: Number(card.dataset.popularity),
+      saved: false,
+      liked: false,
+      note: "",
+      element: card
+    };
+  });
+}
 
-// 2. If saved cafes exist, retrieve and parse the stored data.
-
-// 3. Restore the saved cafe IDs into the saved cafes array.
-
-// 4. Check Local Storage for previously written notes.
-
-// 5. If notes exist, retrieve and restore them.
-
-// 6. Update the saved cafe buttons to show their current status.
-
-// 7. Display the saved cafes in the collection section.
-
-// 8. Update the saved cafes counter.
-
-// 9. Display the empty collection message if no cafes are saved.
-
-// 10. Display the initial cafe collection.
-
-
-// ========================================
-// 4. DRINK FILTER FUNCTIONALITY
-// ========================================
-
-// When a user selects or deselects a drink checkbox:
-
-// 1. Read all currently selected drink checkboxes.
-
-// 2. Store their values in the selected drinks array.
-
-// 3. Loop through all cafe objects.
-
-// 4. Check which drinks each cafe offers.
-
-// 5. If no drinks are selected, display all cafes.
-
-// 6. If drinks are selected, display a cafe when it offers
-//    at least ONE of the selected drinks.
-
-// 7. Hide cafes that do not match the selected drinks.
-
-// 8. Update the number of visible cafes.
-
-// 9. Display a message if no cafes match the filters.
-
-// 10. Update the filter feedback message.
-
+function getCafe(cafeId) {
+  return cafes.find(cafe => cafe.id === cafeId);
+}
 
 // ========================================
-// 5. PRICE FILTER FUNCTIONALITY
+// 4. STATUS MESSAGES
 // ========================================
 
-// When the user changes the price dropdown:
+function getStatusElement() {
+  let status = document.querySelector("#status-message");
 
-// 1. Read the selected price category.
+  if (!status) {
+    status = document.createElement("p");
+    status.id = "status-message";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    document.body.prepend(status);
+  }
 
-// 2. Compare it with each cafe's price category.
+  return status;
+}
 
-// 3. Display cafes matching the selected price.
-
-// 4. If "All prices" is selected, do not filter by price.
-
-// 5. Combine the price filter with the selected drink filters.
-
-// 6. Update the visible cafe cards.
-
-// 7. Display the empty results message if no cafes match.
-
-
-// ========================================
-// 6. POPULARITY FILTER FUNCTIONALITY
-// ========================================
-
-// When the user changes the popularity dropdown:
-
-// 1. Read the selected popularity value.
-
-// 2. Compare the selected value with each cafe's popularity.
-
-// 3. Display cafes that meet or exceed the selected popularity.
-
-// 4. If "All ratings" is selected, do not filter by popularity.
-
-// 5. Combine the popularity filter with the other active filters.
-
-// 6. Update the visible cafe cards.
-
-// 7. Display the empty results message if no cafes match.
-
+function showStatus(message) {
+  getStatusElement().textContent = message;
+}
 
 // ========================================
-// 7. CLEARING AND RESETTING FILTERS
+// 5. LOCAL STORAGE MANAGEMENT
 // ========================================
 
-// When the user clicks "Clear drink filters":
+function loadFromStorage(key, fallback) {
+  try {
+    const storedData = localStorage.getItem(key);
 
-// 1. Uncheck all drink filter checkboxes.
+    if (storedData === null) {
+      return fallback;
+    }
 
-// 2. Clear the selected drinks array.
+    return JSON.parse(storedData);
+  } catch (error) {
+    console.error("Could not read saved data:", error);
+    return fallback;
+  }
+}
 
-// 3. Keep the price and popularity filters unchanged.
+function saveToStorage(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+    return true;
+  } catch (error) {
+    console.error("Could not save data:", error);
+    showStatus("Your changes could not be saved in this browser.");
+    return false;
+  }
+}
 
-// 4. Refresh the displayed cafe cards.
+// Save the saved cafe IDs and the notes.
+function saveApplicationData() {
+  savedCafes = cafes.filter(cafe => cafe.saved).map(cafe => cafe.id);
 
-// 5. Update the filter feedback message.
+  cafeNotes = {};
+  cafes.forEach(cafe => {
+    if (cafe.note) {
+      cafeNotes[cafe.id] = cafe.note;
+    }
+  });
 
+  saveToStorage(STORAGE_KEYS.saved, savedCafes);
+  saveToStorage(STORAGE_KEYS.notes, cafeNotes);
+}
 
-// When the user clicks "Reset all filters":
+// Restore the saved cafe IDs and the notes.
+function restoreApplicationData() {
+  savedCafes = loadFromStorage(STORAGE_KEYS.saved, []);
+  cafeNotes = loadFromStorage(STORAGE_KEYS.notes, {});
 
-// 1. Uncheck all drink filter checkboxes.
+  // If stored data is missing or invalid, start with empty data.
+  if (!Array.isArray(savedCafes)) {
+    savedCafes = [];
+  }
 
-// 2. Reset the price dropdown to "All prices".
+  if (
+    cafeNotes === null ||
+    typeof cafeNotes !== "object" ||
+    Array.isArray(cafeNotes)
+  ) {
+    cafeNotes = {};
+  }
 
-// 3. Reset the popularity dropdown to "All ratings".
+  // Restore the current state into the cafe objects.
+  cafes.forEach(cafe => {
+    cafe.saved = savedCafes.includes(cafe.id);
 
-// 4. Clear all selected filter variables.
-
-// 5. Display all cafe cards again.
-
-// 6. Update the filter feedback message.
-
-// 7. Hide the empty results message.
-
-
-// ========================================
-// 8. SAVE AND UNSAVE CAFES
-// ========================================
-
-// When the user clicks a Save button:
-
-// 1. Identify the cafe using its unique ID.
-
-// 2. Check whether the cafe is already saved.
-
-// 3. If it is not saved, add its ID to the saved cafes array.
-
-// 4. If it is already saved, remove its ID from the array.
-
-// 5. Update the appearance and accessibility state
-//    of both Save buttons belonging to that cafe.
-
-// 6. Update the saved cafes collection.
-
-// 7. Update the saved cafes counter.
-
-// 8. Show the empty collection message when appropriate.
-
-// 9. Save the updated saved cafes array to Local Storage.
-
-
-// ========================================
-// 9. LIKE FUNCTIONALITY
-// ========================================
-
-// When the user clicks the Like button:
-
-// 1. Identify the selected cafe.
-
-// 2. Check its current like status.
-
-// 3. If it is not liked, change its status to liked.
-
-// 4. If it is already liked, change its status to unliked.
-
-// 5. Update the button text and appearance.
-
-// 6. Update the button's aria-pressed attribute.
-
-// 7. Keep the like status associated with the correct cafe.
-
+    const storedNote = cafeNotes[cafe.id];
+    cafe.note = typeof storedNote === "string" ? storedNote : "";
+  });
+}
 
 // ========================================
-// 10. ADDING A PERSONAL NOTE
+// 6. APPLICATION STARTUP
 // ========================================
 
-// When the user opens the note form:
+function initializeApp() {
+  buildCafeObjects();
+  restoreApplicationData();
 
-// 1. Identify the cafe associated with the form.
+  // Update the saved/like/note state of every cafe card.
+  cafes.forEach(cafe => updateCafeCard(cafe.element));
 
-// 2. Display the note form.
+  // Display the saved collection, counter and empty message.
+  renderSavedCafes();
 
-// When the user submits the note form:
-
-// 1. Prevent the form from reloading the page.
-
-// 2. Read the text entered in the textarea.
-
-// 3. Remove unnecessary spaces from the beginning and end.
-
-// 4. Check that the note is not empty.
-
-// 5. Check that the note does not exceed 200 characters.
-
-// 6. If validation fails, display an error message.
-
-// 7. If validation succeeds, associate the note with the cafe ID.
-
-// 8. Save the note in the notes object.
-
-// 9. Display the saved note in the cafe card.
-
-// 10. Hide the note form after successful submission.
-
-// 11. Save the updated notes object to Local Storage.
-
+  // Display the initial cafe collection.
+  applyFilters();
+}
 
 // ========================================
-// 11. DELETING A PERSONAL NOTE
+// 7. UPDATE CAFE CARD APPEARANCE
 // ========================================
 
-// When the user clicks Delete Note:
+function updateCafeCard(card) {
+  const cafe = getCafe(card.dataset.id);
 
-// 1. Identify the cafe associated with the note.
+  if (!cafe) {
+    return;
+  }
 
-// 2. Remove that cafe's note from the notes object.
+  // Save buttons (heart button and text button).
+  card.querySelectorAll(".save-button, .save-text-button").forEach(button => {
+    button.setAttribute("aria-pressed", String(cafe.saved));
 
-// 3. Remove the displayed note from the cafe card.
+    if (button.classList.contains("save-button")) {
+      button.textContent = cafe.saved ? "♥" : "♡";
+    } else {
+      button.textContent = cafe.saved ? "Saved ♥" : "Save café ♡";
+    }
+  });
 
-// 4. Hide the saved note area.
+  // Like button.
+  const likeButton = card.querySelector(".like-button");
 
-// 5. Save the updated notes object to Local Storage.
+  if (likeButton) {
+    likeButton.textContent = cafe.liked ? "Liked ♥" : "Like ♡";
+    likeButton.setAttribute("aria-pressed", String(cafe.liked));
+  }
 
-// 6. Keep the cafe's saved and liked status unchanged.
+  // Personal note.
+  const noteForm = card.querySelector(".note-form");
+  const savedNote = card.querySelector(".saved-note");
+  const noteText = card.querySelector(".note-text");
+  const textarea = card.querySelector("textarea");
+  const noteToggle = card.querySelector(".note-toggle-button");
 
+  if (cafe.note) {
+    if (noteText) {
+      noteText.textContent = cafe.note;
+    }
+    if (savedNote) {
+      savedNote.classList.remove("hidden");
+    }
+    if (noteForm) {
+      noteForm.classList.add("hidden");
+    }
+  } else {
+    if (savedNote) {
+      savedNote.classList.add("hidden");
+    }
+    // Only clear the textarea when the form is closed,
+    // so a note that is being typed is not erased.
+    if (textarea && noteForm && noteForm.classList.contains("hidden")) {
+      textarea.value = "";
+    }
+  }
 
-// ========================================
-// 12. DISPLAYING THE SAVED COLLECTION
-// ========================================
+  if (noteToggle) {
+    noteToggle.textContent = cafe.note ? "Edit note" : "Add note";
+  }
+}
 
-// Create a function to display saved cafes.
-
-// 1. Clear the existing content inside the saved cafes grid.
-
-// 2. Loop through the saved cafe IDs.
-
-// 3. Find the matching cafe information.
-
-// 4. Create a saved cafe card using the cafe information.
-
-// 5. Display its name, description, drinks, price and popularity.
-
-// 6. Include its Save, Like and Note controls.
-
-// 7. Display all saved cafe cards in the collection section.
-
-// 8. Update the saved cafe counter.
-
-// 9. If the collection is empty, display the empty collection message.
-
-// 10. If the collection contains cafes, hide the empty message.
-
-
-// ========================================
-// 13. CLEARING SAVED CAFES
-// ========================================
-
-// When the user clicks "Clear Saved":
-
-// 1. Remove all cafe IDs from the saved cafes array.
-
-// 2. Clear the saved cafes data from Local Storage.
-
-// 3. Keep personal notes and like statuses unchanged.
-
-// 4. Update all Save buttons to show their unsaved state.
-
-// 5. Clear the saved cafes grid.
-
-// 6. Update the saved cafes counter to zero.
-
-// 7. Display the empty collection message.
-
-
-// ========================================
-// 14. EVENT LISTENERS
-// ========================================
-
-// Add change event listeners to all drink checkboxes.
-
-// Add a change event listener to the price dropdown.
-
-// Add a change event listener to the popularity dropdown.
-
-// Add a click event listener to the Clear Drink Filters button.
-
-// Add a click event listener to the Reset All Filters button.
-
-// Add click event listeners to all Save buttons.
-
-// Add click event listeners to all Like buttons.
-
-// Add submit event listeners to all note forms.
-
-// Add click event listeners to all Delete Note buttons.
-
-// Add a click event listener to the Clear Saved button.
-
-// Make sure event listeners work for all cafe cards,
-// including cards displayed in the saved collection.
-
+// Update the original card and its copy in the saved collection.
+function updateAllMatchingCards(cafeId) {
+  document.querySelectorAll(".cafe-card").forEach(card => {
+    if (card.dataset.id === cafeId) {
+      updateCafeCard(card);
+    }
+  });
+}
 
 // ========================================
-// 15. LOCAL STORAGE MANAGEMENT
+// 8. DRINK, PRICE AND POPULARITY FILTERS
 // ========================================
 
-// Create a function to save application data.
+function applyFilters() {
+  // Read the selected drinks.
+  selectedDrinks = Array.from(drinkCheckboxes)
+    .filter(checkbox => checkbox.checked)
+    .map(checkbox => checkbox.value);
 
-// 1. Convert the saved cafe IDs into a JSON string.
+  // Read the price and popularity filters.
+  selectedPrice = priceFilter.value;
+  selectedPopularity = popularityFilter.value;
 
-// 2. Store the saved cafe IDs in Local Storage.
+  let visibleCount = 0;
 
-// 3. Convert the notes object into a JSON string.
+  cafes.forEach(cafe => {
+    // If no drinks are selected, every cafe matches.
+    // Otherwise the cafe must offer at least ONE selected drink.
+    const matchesDrinks =
+      selectedDrinks.length === 0 ||
+      selectedDrinks.some(drink => cafe.drinks.includes(drink));
 
-// 4. Store the notes object in Local Storage.
+    // If "All prices" is selected, do not filter by price.
+    const matchesPrice =
+      selectedPrice === "all" || cafe.price === selectedPrice;
 
-// 5. Handle possible storage errors.
+    // The cafe must meet or exceed the selected popularity.
+    const matchesPopularity =
+      selectedPopularity === "all" ||
+      cafe.popularity >= Number(selectedPopularity);
 
-// Create a function to restore application data.
+    // All active filters are combined.
+    const shouldDisplay = matchesDrinks && matchesPrice && matchesPopularity;
 
-// 1. Retrieve the saved cafe data from Local Storage.
+    cafe.element.classList.toggle("hidden", !shouldDisplay);
 
-// 2. Parse the stored JSON data.
+    if (shouldDisplay) {
+      visibleCount++;
+    }
+  });
 
-// 3. Retrieve and parse personal notes.
+  // Update the filter feedback message.
+  if (filterFeedback) {
+    filterFeedback.textContent =
+      `Showing ${visibleCount} of ${cafes.length} cafés.`;
+  }
 
-// 4. If stored data is missing or invalid,
-//    initialize empty arrays and objects.
-
-// 5. Restore the current application state.
-
-
-// ========================================
-// 16. EMPTY STATES AND FEEDBACK
-// ========================================
-
-// If no cafes match the selected filters:
-
-// 1. Display the empty results message.
-
-// 2. Explain that no cafes match the current selections.
-
-// 3. Allow the user to clear the filters.
-
-// If no cafes are saved:
-
-// 1. Display the empty saved collection message.
-
-// 2. Encourage the user to explore and save cafes.
-
-// If a note is successfully saved:
-
-// 1. Display the saved note.
-
-// 2. Show confirmation feedback.
-
-// If note validation fails:
-
-// 1. Display an appropriate error message.
-
+  // Display the empty results message when nothing matches.
+  if (emptyResultsMessage) {
+    emptyResultsMessage.classList.toggle("hidden", visibleCount !== 0);
+  }
+}
 
 // ========================================
-// 17. API AND ERROR HANDLING
+// 9. CLEARING AND RESETTING FILTERS
 // ========================================
 
-// This project does not require an external API.
+// Clear the drink filters only.
+function clearDrinkFilters() {
+  drinkCheckboxes.forEach(checkbox => {
+    checkbox.checked = false;
+  });
 
-// Cafe information will be stored locally in the application.
+  applyFilters();
+}
 
-// No API loading state is required.
+// Reset every filter.
+function resetAllFilters() {
+  drinkCheckboxes.forEach(checkbox => {
+    checkbox.checked = false;
+  });
 
-// Handle Local Storage errors and invalid stored data
-// so the application can still display its cafe collection.
+  priceFilter.value = "all";
+  popularityFilter.value = "all";
 
+  applyFilters();
+}
 
 // ========================================
-// END OF JAVASCRIPT DEVELOPMENT PLAN
+// 10. SAVE AND UNSAVE CAFES
 // ========================================
 
-// All interactions above are planned for the final project.
-// They are not implemented in this Milestone 3 pseudocode file.
+function toggleSavedCafe(cafeId) {
+  const cafe = getCafe(cafeId);
 
+  if (!cafe) {
+    return;
+  }
 
+  // Add the cafe if it is not saved, remove it if it is.
+  cafe.saved = !cafe.saved;
 
+  saveApplicationData();
+  updateAllMatchingCards(cafeId);
+  renderSavedCafes();
+}
+
+// ========================================
+// 11. LIKE FUNCTIONALITY
+// ========================================
+
+function toggleLike(cafeId) {
+  const cafe = getCafe(cafeId);
+
+  if (!cafe) {
+    return;
+  }
+
+  cafe.liked = !cafe.liked;
+
+  // Update the button on the original card and the saved copy.
+  updateAllMatchingCards(cafeId);
+  renderSavedCafes();
+}
+
+// ========================================
+// 12. ADDING A PERSONAL NOTE
+// ========================================
+
+// Open or close the note form.
+function toggleNoteForm(card) {
+  const cafe = getCafe(card.dataset.id);
+  const noteForm = card.querySelector(".note-form");
+
+  if (!cafe || !noteForm) {
+    return;
+  }
+
+  const textarea = noteForm.querySelector("textarea");
+  const feedback = noteForm.querySelector(".note-feedback");
+  const wasHidden = noteForm.classList.contains("hidden");
+
+  noteForm.classList.toggle("hidden");
+
+  if (feedback) {
+    feedback.textContent = "";
+  }
+
+  // When opening, show the existing note so it can be edited.
+  if (wasHidden && textarea) {
+    textarea.value = cafe.note;
+    textarea.focus();
+  }
+}
+
+function addNote(form) {
+  const card = form.closest(".cafe-card");
+  const cafe = getCafe(card.dataset.id);
+  const textarea = form.querySelector("textarea");
+  const feedback = form.querySelector(".note-feedback");
+
+  // Remove unnecessary spaces from the beginning and end.
+  const note = textarea.value.trim();
+
+  // The note cannot be empty.
+  if (note.length === 0) {
+    feedback.textContent = "Please write a note before saving.";
+    return;
+  }
+
+  // The note cannot exceed 200 characters.
+  if (note.length > MAX_NOTE_LENGTH) {
+    feedback.textContent =
+      `Your note cannot exceed ${MAX_NOTE_LENGTH} characters ` +
+      `(currently ${note.length}).`;
+    return;
+  }
+
+  // Associate the note with the cafe and save it.
+  cafe.note = note;
+  feedback.textContent = "";
+
+  saveApplicationData();
+  updateAllMatchingCards(cafe.id);
+  renderSavedCafes();
+
+  // The form closes after saving, so confirm in the status area.
+  showStatus("Your note has been saved.");
+}
+
+// ========================================
+// 13. DELETING A PERSONAL NOTE
+// ========================================
+
+function deleteNote(cafeId) {
+  const cafe = getCafe(cafeId);
+
+  if (!cafe) {
+    return;
+  }
+
+  // Remove the note only. Saved and liked status stay unchanged.
+  cafe.note = "";
+
+  saveApplicationData();
+  updateAllMatchingCards(cafeId);
+  renderSavedCafes();
+
+  showStatus("Your note has been deleted.");
+}
+
+// ========================================
+// 14. DISPLAYING THE SAVED COLLECTION
+// ========================================
+
+function renderSavedCafes() {
+  // Clear the existing content of the saved collection.
+  savedGrid.innerHTML = "";
+
+  // Loop through the saved cafes.
+  const savedList = cafes.filter(cafe => cafe.saved);
+
+  savedList.forEach(cafe => {
+    // Create a saved card from the cafe's card.
+    const savedCard = cafe.element.cloneNode(true);
+
+    // The copy must never inherit the "hidden" class from a filtered card.
+    savedCard.classList.remove("hidden");
+
+    // Give the copied textarea and label unique matching IDs.
+    savedCard.querySelectorAll("textarea[id]").forEach(textarea => {
+      const oldId = textarea.id;
+      const newId = `${oldId}-saved`;
+      textarea.id = newId;
+
+      const label = savedCard.querySelector(`label[for="${oldId}"]`);
+      if (label) {
+        label.setAttribute("for", newId);
+      }
+    });
+
+    // Remove leftover validation text from the copy.
+    savedCard.querySelectorAll(".note-feedback").forEach(item => {
+      item.textContent = "";
+    });
+
+    // The copy includes its Save, Like and Note controls.
+    updateCafeCard(savedCard);
+    savedGrid.appendChild(savedCard);
+  });
+
+  // Update the counter.
+  const count = savedList.length;
+  savedCount.textContent = `${count} saved ${count === 1 ? "café" : "cafés"}`;
+
+  // Show the empty message only when nothing is saved.
+  emptySavedMessage.classList.toggle("hidden", count !== 0);
+}
+
+// ========================================
+// 15. CLEARING SAVED CAFES
+// ========================================
+
+function clearSavedCafes() {
+  cafes.forEach(cafe => {
+    cafe.saved = false;
+  });
+
+  savedCafes = [];
+
+  // Clear the saved cafes data from Local Storage.
+  try {
+    localStorage.removeItem(STORAGE_KEYS.saved);
+  } catch (error) {
+    console.error("Could not clear saved cafes:", error);
+  }
+
+  // Update all Save buttons to the unsaved state.
+  cafes.forEach(cafe => updateCafeCard(cafe.element));
+
+  // Update the saved collection, counter and empty message.
+  renderSavedCafes();
+
+  // Notes and like statuses stay unchanged.
+  showStatus("Saved cafés cleared. Your notes were kept.");
+}
+
+// ========================================
+// 16. RESET ALL APPLICATION DATA
+// ========================================
+
+// Removes every key this application stores (and no other keys).
+function resetAllData() {
+  const confirmed = window.confirm(
+    "This will delete all saved cafés and notes. Continue?"
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  Object.values(STORAGE_KEYS).forEach(key => {
+    try {
+      localStorage.removeItem(key);
+    } catch (error) {
+      console.error("Could not remove saved data:", error);
+    }
+  });
+
+  savedCafes = [];
+  cafeNotes = {};
+
+  cafes.forEach(cafe => {
+    cafe.saved = false;
+    cafe.liked = false;
+    cafe.note = "";
+
+    const noteForm = cafe.element.querySelector(".note-form");
+    const textarea = cafe.element.querySelector("textarea");
+
+    if (noteForm) {
+      noteForm.classList.add("hidden");
+    }
+    if (textarea) {
+      textarea.value = "";
+    }
+
+    updateCafeCard(cafe.element);
+  });
+
+  renderSavedCafes();
+  showStatus("All saved data has been reset.");
+}
+
+// ========================================
+// 17. EVENT LISTENERS
+// ========================================
+
+// Drink checkboxes.
+drinkCheckboxes.forEach(checkbox => {
+  checkbox.addEventListener("change", applyFilters);
+});
+
+// Price and popularity dropdowns.
+priceFilter.addEventListener("change", applyFilters);
+popularityFilter.addEventListener("change", applyFilters);
+
+// Filter buttons.
+clearFiltersButton.addEventListener("click", clearDrinkFilters);
+resetFiltersButton.addEventListener("click", resetAllFilters);
+emptyClearFiltersButton.addEventListener("click", resetAllFilters);
+
+// Clear saved and reset all data.
+clearSavedButton.addEventListener("click", clearSavedCafes);
+
+if (resetAllDataButton) {
+  resetAllDataButton.addEventListener("click", resetAllData);
+}
+
+// Handles Save, Like, Note and Delete Note buttons.
+function handleCardClick(event) {
+  const card = event.target.closest(".cafe-card");
+
+  if (!card) {
+    return;
+  }
+
+  const cafeId = card.dataset.id;
+
+  if (event.target.closest(".save-button, .save-text-button")) {
+    toggleSavedCafe(cafeId);
+  } else if (event.target.closest(".like-button")) {
+    toggleLike(cafeId);
+  } else if (event.target.closest(".note-toggle-button")) {
+    toggleNoteForm(card);
+  } else if (event.target.closest(".delete-note-button")) {
+    deleteNote(cafeId);
+  }
+}
+
+// Handles note form submissions.
+function handleNoteSubmit(event) {
+  if (!event.target.matches(".note-form")) {
+    return;
+  }
+
+  event.preventDefault();
+  addNote(event.target);
+}
+
+// The same listeners cover the main collection AND the saved
+// collection, including saved cards that are created later.
+cafeGrid.addEventListener("click", handleCardClick);
+savedGrid.addEventListener("click", handleCardClick);
+
+cafeGrid.addEventListener("submit", handleNoteSubmit);
+savedGrid.addEventListener("submit", handleNoteSubmit);
+
+// ========================================
+// 18. START THE APPLICATION
+// ========================================
+
+initializeApp();
