@@ -77,7 +77,41 @@ This document records communication with the client, the clarifications received
 
 ## Additional Development Decision
 
-Following instructor feedback, the Edit option was removed from the planned interface. Users can add and remove notes, but cannot edit an existing note.
+## Additional Development Decisions
+ 
+### Edit option removed
+Following instructor feedback, the Edit option was removed from the planned interface. Users can add and delete notes, but cannot edit an existing note. In the final application, the Add note button is hidden while a note exists. To change a note, the user deletes it and adds a new one.
+ 
+### Likes are not saved after a refresh
+The Milestone 3 JavaScript plan stores saved cafés and notes in Local Storage, but not likes. The final application follows the plan, so likes last for the current visit only. This is listed as a known limitation in the README.
+ 
+### Reset all data button added
+The course requires a way to clear all of the application's saved data. A Reset all data button was added. It removes only the two storage keys used by the application, after a confirmation. Clear Saved still works as the client requested and removes saved cafés only.
+ 
+ 
+## Client Testing of the Final Application
+ 
+### Third Contact: Request for feedback
+**Date:14/12/2026**  
+**Method:** Email
+ 
+**Purpose:** I sent the client the published link and asked her to try filtering, liking, saving, adding and deleting notes, refreshing the page, and the Clear saved and Reset all data buttons. I asked whether the app does what her brief asked for, whether anything was confusing, broken or missing, and whether she wanted anything corrected.
+ 
+**Client response date:14/12/2026**
+ 
+**Client response:** The client said the application does what her brief asked for and did not request any corrections. She also said one item seemed to be broken, but her message did not say what it was.
+ 
+### Issue reported: saved café counter
+The item the client pointed out was the saved café counter in the "My saved cafés" section. The text "0 saved cafés" was overflowing its small circular badge.
+ 
+- **Cause:** The existing CSS styled the counter as a small circle meant for a single number. The JavaScript now writes the full text, for example "1 saved café", which did not fit.
+- **Decision:** Update the CSS for `#saved-count` so the badge fits its text.
+- **Date fixed:**
+- **Retest:** The counter was checked with 0, 1 and 2 saved cafés on a wide screen and a narrow screen. The result is recorded in the testing record.
+ 
+### Note about the version the client tested
+The version the client tested still allowed editing a note. After her testing, the Edit option was removed from the application to follow the instructor's direction (see "Edit option removed" above). The client did not ask for any other changes.
+ 
 
 ## Summary of Decisions
 

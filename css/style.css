@@ -526,19 +526,19 @@ textarea:focus-visible {
 }
 
 #saved-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--terracotta);
-  color: var(--white);
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  vertical-align: middle;
+  display: inline-block;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  aspect-ratio: auto;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0.5rem 0 1rem;
 }
-
 #clear-saved {
   margin-top: 25px;
 }
