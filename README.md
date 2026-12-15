@@ -70,6 +70,7 @@ The app uses two project-specific keys:
 - [Wireframes](docs/wireframes.pdf)
 - [Communication Log](docs/communication-log.md)
 - [Progress Report](docs/progress.md)
+- [Testing Record](docs/testing-record.md)
 
 ## Technical Summary
 
